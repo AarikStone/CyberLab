@@ -418,7 +418,7 @@ stone@myRouter:~$ sudo apt install openssh-server -y
 ...
 ```
 
-Once it's finihsed installing, we can enable the service just like we did before, check the status, and peek at port 22 to make sure it's listening.
+Once it's finished installing, we can enable the service just like we did before, check the status, and peek at port 22 to make sure it's listening.
 
 ```bash
 stone@myRouter:~$ sudo systemctl enable --now ssh
@@ -619,8 +619,10 @@ Now, let's work our way through the list. From each machine, we'll use `ping` to
 
 If everything behaves as expected, then we have a functioning router with basic network segmentation. Our LAN can communicate with the DMZ, both networks can access the internet, and neither can directly reach our host machine or bypass the firewall to access the management interface. Our router can also communicate with both internal networks, while its management interface remains restricted to connections initiated from the host.
 
-Congratulations. We've successfully built ourselves a functional router using nothing more than Ubuntu Server and a handful of Linux networking tools. Not bad for a glorified mailbox.
+Congratulations! We've successfully transformed a humble Ubuntu Server installation into a functional network router using nothing more than a handful of Linux networking tools. Not bad for a glorified mailbox.
 
-In the next section, we'll put together our second appliance: a virtual switch using Open vSwitch. Once that's ready, we'll finally have everything we need to start building our network topology in EVE-NG.
+In the next installment, we'll throw together a simple Layer 2 switch before introducing our modest collection of homebrewed network appliances to EVE-NG.
+
+(But for real this time.)
 
 
