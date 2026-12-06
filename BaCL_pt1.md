@@ -7,6 +7,8 @@ What is a CyberLab? Dunno.
 Let's build one anyway.
 <br>
 
+## Creating Our Workspace
+
 We'll start by making a directory where we can 'neatly' keep all our lab stuff (virtual machines, CTF write-ups, scripts, whatever- we'll worry about organization once we've got stuff to organize). I'll call it `CyberLab` because it sounds cool, and I'll slap it right in my home directory for convenience.
 
 ```bash
@@ -45,6 +47,8 @@ stone@stone:~$ sudo wipefs -n /dev/nvme0n1
 ```
 
 Ideally, this will output nothing, indicating that the disk is at least uninhabited enough for our purposes. If you do end up getting any kind of output, but are POSITIVE that nothing there is anything you want to keep, then run the same 'wipefs' command, but replace the -n flag with -a to put it in 'attack' mode (not what -a actually stands for) and let it loose. Afterwards, run it with just the -n flag again to confirm no output so we can get to the good stuff.
+
+## Preparing the Storage Device
 
 Next, we'll be using the `parted` command to create a GUID Partition Table (GPT) and a single partition named `CyberLab` that spans *nearly* the entire disk. Note, however, that I'll actually have the partition start at 1 MiB rather than 0. This provides proper partition alignment, which is particularly important for modern SSDs and NVMe drives. Also remember that these are extremely destructive commands. We're casting big boy spells here, not cantrips- you swim at your own risk.
 
@@ -88,6 +92,8 @@ Writing superblocks and filesystem accounting information: done
 That was easy. The `lsblk` command we used earlier will confirm that our new partition now has an ext4 filesystem and a fun label to make it easy to identify as awesome. Now we're ready to mount the CyberLab partition to the CyberLab directory we created earlier.
 
 Before we do, though, there's something worth understanding about mountpoints: When we mount a filesystem to an existing directory, its contents effectively take the place of whatever was previously visible inside that directory. The original contents aren't deleted, but they'll be hidden until the filesystem is unmounted. Basically, we're replacing a door with a portal. The portal transports us to a spacious pocket dimension whenever we walk through it, but in doing so, makes the room behind the doorway inaccessible. Since the 'room' in this analogy (the CyberLab directory) is brand new and completely empty, this doesn't cause any problems for us.
+
+## Mounting the Filesystem
 
 And since we're touching on the theory side of things a bit already, this seems like as good a place as any to revisit my earlier comment about `/etc/fstab` (the file that our earlier 'parted' commands nagged us to update). This file tells Linux which filesystems should be mounted, where they should be mounted, and which options should be used. By adding our new partition to it, we can ensure that CyberLab is automatically mounted whenever the machine boots.
 

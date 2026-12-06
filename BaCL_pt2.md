@@ -16,6 +16,8 @@ It's empty. Lovely.
 
 Unfortunately, a more ambitious version of myself decided to call this place `CyberLab` instead of `EmptyLab`, so we've still got some work to do. Some virtualization equipment would undoubtedly be useful here *and* it would make good use of that dedicated storage we set up in the previous project, so let's start there.
 
+## Setting Up VirtualBox
+
 First things first, we're going to need something capable of turning this empty directory into a collection of virtual computers. For that, we'll need a hypervisor. I've decided to go with VirtualBox because it's free and because I've already spent too much time staring at the VBoxManage documentation to not use it now. We'll install that along with the VirtualBox Guest Additions ISO.
 
 ```bash
@@ -58,6 +60,8 @@ kali2026.iso  VBoxGuestAdditions.iso  windows11.iso
 Okay. So now we have *three* DVDs in our CyberLab, which is a bit better, but it's still not especially 'cyber'. To change that, we're going to use that fancy hypervisor we installed earlier to transmutate these unassuming DVDs into two fully functional, virtualized computers. Fortunately, VirtualBox (the aforementioned fancy hypervisor) has a reasonably intuitive graphical interface that makes creating virtual machines a breeze.
 
 That said, we won't be using it. Point-and-click interfaces are for the common folk. Wizards use the terminal.
+
+## Creating Our Virtual Machines
 
 Before we start throwing virtual hardware at our machines, let's see if VirtualBox can figure out what operating systems we're trying to install. It has a feature called *unattended installation* that can automate a good chunk of the installation process for us, assuming VirtualBox has a matching installation profile for each operating system.
 
@@ -215,6 +219,8 @@ Storage Controllers:
 ...
 ```
 Beautiful. Both machines have their allotted memory and processors, their hard drives are attached, and they've each got an empty optical drive waiting for something to read. Everything appears to be in order, so let's put that unattended installation feature we touched on earlier to good use.
+
+## Installing the Guest Operating Systems
 
 We'll use the `unattended install` command to tell VirtualBox which ISO to use for installation, what credentials to configure during setup, and where to find our Guest Additions ISO. The `--install-additions` flag is just there to tell VirtualBox to actually install Guest Additions, since it apparently can't figure out what the `--additions-iso` is for otherwise.
 

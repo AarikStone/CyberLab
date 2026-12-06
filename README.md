@@ -7,4 +7,5 @@ I'm working on it.
 
 * [Building a CyberLab, pt.1:](BaCL_pt1.md) Storage Administration
 * [Building a CyberLab, pt.2:](BaCL_pt2.md) System Virtualization
-* [Building a CyberLab, pt.3:](BaCL_pt3.md) Network Emulation (*coming soon*)
+* [Building a CyberLab, pt.3:](BaCL_pt3.md) Appliance Configuration
+* [Building a CyberLab, pt.4:](BaCL_pt4.md) Network Emulation
