@@ -297,6 +297,3 @@ And there we have it. We've gone from an empty directory to two fully functional
 Our CyberLab is finally starting to look a little more deserving of its name. We've got the storage, the virtualization, and a couple of operating systems to play with. All that's missing now is an actual network environment.
 
 I guess that means we're doing a Part 3.
-
-
-

@@ -624,5 +624,3 @@ Congratulations! We've successfully transformed a humble Ubuntu Server installat
 In the next installment, we'll throw together a simple Layer 2 switch before introducing our modest collection of homebrewed network appliances to EVE-NG.
 
 (But for real this time.)
-
-

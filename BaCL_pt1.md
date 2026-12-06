@@ -178,4 +178,3 @@ stone@stone:~$ sudo chown stone:stone /home/stone/CyberLab/
 ```
 
 And there we have it. We've successfully created a dedicated storage location for our lab stuff. It's formatted, mounted, and configured to persist across reboots. There's still quite a bit more we could do, like installing some virtual machines (hint hint), but we'll save that for a future project.
-
