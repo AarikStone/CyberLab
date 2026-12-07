@@ -125,11 +125,11 @@ First, let's see what we're working with.
 
 ```bash
 stone@myRouter:~$ ip -br link
-lo			UNKNOWN		00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP>
-enp0s3	UP				08:00:27:1c:89:ea	<BROADCAST,MULTICAST,UP,LOWER_UP>
-enp0s8 	UP				08:00:27:88:30:d6	<BROADCAST,MULTICAST,UP,LOWER_UP>
-enp0s9	UP				08:00:27:71:c9:b8	<BROADCAST,MULTICAST,UP,LOWER_UP>
-enp0s10	UP				08:00:27:37:e9:29	<BROADCAST,MULTICAST,UP,LOWER_UP>
+lo	UNKNOWN		00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP>
+enp0s3	UP		08:00:27:1c:89:ea	<BROADCAST,MULTICAST,UP,LOWER_UP>
+enp0s8	UP		08:00:27:88:30:d6	<BROADCAST,MULTICAST,UP,LOWER_UP>
+enp0s9	UP		08:00:27:71:c9:b8	<BROADCAST,MULTICAST,UP,LOWER_UP>
+enp0s10	UP		08:00:27:37:e9:29	<BROADCAST,MULTICAST,UP,LOWER_UP>
 ```
 
 Great. We can cross-reference their MAC addresses with the output of `vboxmanage showvminfo myRouter` on our host machine to identify which interface corresponds to each of our four VirtualBox adapters. Let's use that to create our Netplan configuration:
@@ -193,9 +193,9 @@ If everything looks good, confirm the configuration when prompted. Then we can a
 ```bash
 stone@myRouter:~$ sudo netplan apply
 stone@myRouter:~$ ip -br addr
-lo		UNKNOWN		127.0.0.1/8 ...
+lo	UNKNOWN		127.0.0.1/8 ...
 wan0	UP				10.0.2.15/24 ...
-mgmt0 UP				192.168.56.101/24 ...
+mgmt0  UP				192.168.56.101/24 ...
 lan0	UP				192.168.10.1/24 ...
 dmz0	UP				192.168.20.1/24 ...
 ```
@@ -227,9 +227,9 @@ stone@myRouter:~$ sysctl net.ipv4.ip_forward
 net.ipv4.ip_forward = 1
 ```
 
-Excellent. Our hypnotized homeowner is now compelled to route packets between networks. Mwahaha.
+Excellent. Our hypnotized homeowner is now compelled to route packets between networks forever. Mwahaha.
 
-Of course, we're not going to let just anything through. That's where our next tool comes in.
+Of course, just because our mailman is willing to deliver *anything* doesn't mean we should let him deliver **everything**. Let's lay down the law with a fiery wall (yeah I got bars).
 
 ### Firewall & NAT
 
