@@ -40,7 +40,7 @@ nvme0n1     465.8G
 
 There it is. The drive `nvme0n1` has no partitions or recognized filesystems. Just 465.8G of fresh, fertile soil to build my lab on. But despite our good fortune, we can't forget our due diligence. Let's make extra sure nothing already lives here before we start laying bricks. The `lsblk` command gives us a good overview of our block devices, but it doesn't necessarily tell us everything about the signatures that might be lingering on a disk. For that, we can use `wipefs`.
 
-In case you didn't catch it, 'wipefs' stands for "wipe filesystem"- and while it won't *actually* wipe out your filesystem, it WILL happily obliterate the signatures that identify it if you're not careful. With that in mind, we'll run it first with the `-n` (no-act) flag so that it simply scans the drive for recognizable filesystem, RAID, and partition-table signatures without actually modifying anything.
+In case you didn't catch it, 'wipefs' stands for "wipe filesystem"- and while it won't *actually* wipe out your filesystem, it **will** happily obliterate the signatures that identify it if you're not careful. With that in mind, we'll run it first with the `-n` (no-act) flag so that it simply scans the drive for recognizable filesystem, RAID, and partition-table signatures without actually modifying anything.
 
 ```bash
 stone@stone:~$ sudo wipefs -n /dev/nvme0n1

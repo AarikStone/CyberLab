@@ -621,6 +621,6 @@ If everything behaves as expected, then we have a functioning router with basic 
 
 Congratulations! We've successfully transformed a humble Ubuntu Server installation into a functional network router using nothing more than a handful of Linux networking tools. Not bad for a glorified mailbox.
 
-In the next installment, we'll throw together a simple Layer 2 switch before introducing our modest collection of homebrewed network appliances to EVE-NG.
+In the next installment, we'll throw together a simple Layer 2 switch before **finally** introducing our modest collection of homebrewed network appliances to EVE-NG.
 
-(But for real this time.)
+(For real this time.)
